@@ -1,0 +1,7 @@
+'use client'
+import {useState} from 'react'
+import {RotateCcw,ThumbsDown,ThumbsUp} from 'lucide-react'
+import {Button} from '@/components/ui/button'
+import {useStudy} from '@/components/workspace'
+import {sm2} from '@/lib/sm2'
+export default function Flashcards(){const {data,save}=useStudy();const [i,setI]=useState(0),[show,setShow]=useState(false);const cards=data.cards;const card=cards[i%Math.max(cards.length,1)];if(!card)return <div className="card">You’re all caught up. Missed questions become cards automatically.</div>;const rate=(quality:0|5)=>{const next=sm2(card,quality);save({cards:cards.map(c=>c.id===card.id?next:c)},{type:'card',value:next},'PATCH');setShow(false);setI(n=>n+1)};return <div className="mx-auto max-w-2xl stack"><div><div className="eyebrow">Spaced repetition</div><h1 className="mt-2 text-3xl font-extrabold">Flashcards</h1><p className="mt-2 text-stone-500">{cards.length} cards in your review queue.</p></div><button className="card min-h-80 text-left" onClick={()=>setShow(!show)}><div className="text-xs font-bold uppercase tracking-widest text-stone-400">{show?'Answer':'Prompt'} · tap to flip</div><div className="mt-10 text-2xl font-bold leading-9">{show?card.back:card.front}</div></button>{show&&<div className="grid grid-cols-2 gap-3"><Button variant="outline" onClick={()=>rate(0)}><ThumbsDown size={17}/> Need more practice</Button><Button variant="accent" onClick={()=>rate(5)}><ThumbsUp size={17}/> Got it</Button></div>}</div>}

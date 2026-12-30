@@ -1,0 +1,1 @@
+export default function Loading(){return <div role="status" aria-label="Loading workspace" className="max-w-6xl p-8 mx-auto animate-pulse stack"><div className="h-52 rounded-2xl bg-orange-100"/><div className="grid grid-cols-2 gap-5">{Array.from({length:4},(_,i)=><div className="h-36 rounded-2xl bg-stone-100" key={i}/>)}</div></div>}

@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/inter";
+
+:root { --ink:#20201f; --muted:#77716a; --line:#e8e2da; --paper:#fbfaf8; --orange:#f2672a; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font-family:'Manrope Variable',sans-serif; }
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+.stack { display:flex; flex-direction:column; gap:1rem; }
+.card { background:white; border:1px solid var(--line); border-radius:1rem; padding:1.25rem; }
+.icon { display:inline-flex; align-items:center; justify-content:center; border:0; background:transparent; color:var(--muted); }
+.eyebrow { color:var(--orange); font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+@media (max-width:800px){ .desktop-only{display:none!important} }

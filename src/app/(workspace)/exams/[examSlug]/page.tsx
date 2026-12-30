@@ -1,0 +1,4 @@
+'use client'
+import {useStudy} from '@/components/workspace'
+import Link from 'next/link'
+export default function ExamPage(){const {exam,metrics}=useStudy();return <div className="stack"><div className="eyebrow">Exam blueprint</div><h1 className="text-4xl font-extrabold">{exam.name}</h1><p className="max-w-2xl text-stone-500">{exam.description}</p><div className="grid gap-4 md:grid-cols-2">{exam.sections_json.map(s=><div className="card" key={s.name}><h2 className="font-extrabold">{s.name}</h2><p className="mt-2 text-sm text-stone-500">{s.topics.length} topics · {metrics.mastery(s.name).score}% current mastery</p><div className="mt-4 flex flex-wrap gap-2">{s.topics.map(t=><span key={t} className="rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold">{t}</span>)}</div></div>)}</div><Link href="/practice" className="w-fit rounded-xl bg-orange-500 px-5 py-3 text-sm font-bold text-white">Practice {exam.name}</Link></div>}
